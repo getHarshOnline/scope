@@ -72,7 +72,7 @@ The root is epoch one with a sorted, non-empty set of permitted record kinds and
 
 > [!NOTE]
 >
-> **Proposed.** Standalone recovery would use one successor key held by the owner, preserving the order of trust records and revocations, the history linking each key to its predecessor, and existing scope limits. This remains a builders' proposal for a later owner decision as Scope approaches operation. The proposal supplies neither the missing admission-root successor contract nor permission to bypass a resource owner's recovery proof.
+> **Proposed.** Standalone recovery would use one successor key held by the owner, preserving the order of trust records and revocations, the history linking each key to its predecessor, and existing scope limits. The builders propose this for the owner to decide as Scope approaches operation. The admission-root successor contract has yet to be defined, and the proposal still requires a resource owner's recovery proof.
 
 ## A resource owner's trust has its own lineage
 

@@ -4,7 +4,7 @@ Scope's recovery design starts from the state it has durably accepted. The in-me
 
 ## Accept first, then project
 
-A SQL statement, an owner transaction, a staged import generation, a head compare-and-swap, a Dolt audit anchor and an externally visible receipt are different events, and none stands in for another. An ordinary semantic change commits its complete transaction before the in-memory graph moves. An import first stages and verifies its whole content-addressed generation, then advances the accepted head in one step under the import journal and anti-rollback rules. Rows being written make nothing visible. Only the accepted durable frontier hydrates the graph.
+A SQL statement, an owner transaction, a staged import generation, a head compare-and-swap, a Dolt audit anchor and an externally visible receipt are different events, and none stands in for another. An ordinary semantic change commits its complete transaction before the in-memory graph moves. An import first stages and verifies its whole content-addressed generation, then advances the accepted head in one step under the import journal and anti-rollback rules. Rows being written make nothing visible. The graph is built only from the accepted durable frontier.
 
 | Where the crash happens | What recovery sees |
 | --- | --- |
@@ -13,7 +13,7 @@ A SQL statement, an owner transaction, a staged import generation, a head compar
 | After acceptance, before the graph updated | Startup rebuilds the graph from the accepted frontier |
 | After both | Graph and frontier already agree |
 
-Retrieval snapshots follow the same order after the semantic head exists. Seal the inputs, build and validate off-path, then verify owner release and compatibility before the active head and fence advance together. New requests pin the successor. Old readers drain subject to the [disclosure check](retrieval.md#freshness-is-checked-at-request-time). Rollback forward-activates an eligible retained snapshot under a later fence and leaves the shared store at its current frontier. Decision evidence is durable. Indexes, affinity and caches are rebuildable projections.
+Retrieval snapshots follow the same order after the semantic head exists. Seal the inputs, build and validate off-path, then verify owner release and compatibility before the active head and fence advance together. New requests pin the successor. Old readers drain subject to the [disclosure check](retrieval.md#freshness-is-checked-at-request-time). Rollback goes forward: Scope activates an eligible retained snapshot under a later fence and leaves the shared store at its current frontier. Decision evidence is durable. Indexes, affinity and caches are rebuildable projections.
 
 ## Dolt's boundaries must be proved, not assumed
 
@@ -91,7 +91,7 @@ A use receipt, an owner-event inbox item or an episode's terminal reference is d
 
 ## Owner events enter through a durable inbox
 
-Scope may consume a committed owner event only as a reference delivered through Pale's event contract. Delivery is at least once. Scope persists the inbox row before acknowledging and applies admitted events idempotently. The initial inbox stores the delivery and disposition. An applied episode reference requires the later execution contract. Acknowledgement proves receipt, while application and its result have separate evidence.
+Scope may consume a committed owner event only as a reference delivered through Pale's event contract. Delivery is at least once. Scope persists the inbox row before acknowledging and applies admitted events idempotently. The initial inbox stores the delivery and disposition. An applied episode reference requires the later execution contract. Acknowledging an event proves only that Scope received it; whether Scope applied it, and with what result, has separate evidence.
 
 | Field | Meaning |
 | --- | --- |
@@ -158,9 +158,9 @@ On failure only the migration transaction rolls back or the candidate branch is 
 
 ## Performance limits come from measurement
 
-Each deployment sets its limits only after measuring the exact Scope and Dolt versions, schema, corpus, controller isolation, hardware and concurrency. At minimum it benchmarks warm and cold resolves, durable use and episode admission, import activation, compiler and whole-snapshot build and validation, each route and fusion, atomic activation, old-reader drain, strict and full degradation, full projection rebuild, liveness, readiness and explicit reload, recording p50, p95 and p99 latency, throughput, resident and peak memory, queue depth, and timeout and cancellation behaviour under normal load, contention, degraded dependencies, restart and recovery. Promotion needs headroom above what was observed; meeting a median with no margin in the tail or in memory is a failure, and no figure, such as a sub-millisecond graph walk or a fifty-millisecond resolve, is a threshold until measured and approved. Liveness proves only that the process answers without a dependency read; readiness separately checks the admitted authority and checkpoint, the writer fence, storage and required source frontiers. Structured spans record the operation, profile and exact revisions without secrets, and alerts compare against the admitted profile. Scope makes no model call on its base path, but no model cost is not no cost: latency, CPU, memory, storage and failure amplification are measured where they are owned, and the whole machine's margin is measured idle and loaded with every store and daemon running.
+Each deployment sets its limits only after measuring the exact Scope and Dolt versions, schema, corpus, controller isolation, hardware and concurrency. At minimum it benchmarks warm and cold resolves, durable use and episode admission, import activation, compiler and whole-snapshot build and validation, each route and fusion, atomic activation, old-reader drain, strict and full degradation, full projection rebuild, liveness, readiness and explicit reload, recording p50, p95 and p99 latency, throughput, resident and peak memory, queue depth, and timeout and cancellation behaviour under normal load, contention, degraded dependencies, restart and recovery. Promotion needs headroom above what was observed; meeting a median with no margin in the tail or in memory is a failure, and no figure, such as a sub-millisecond graph walk or a fifty-millisecond resolve, is a threshold until measured and approved. Liveness proves only that the process answers without a dependency read; readiness separately checks the admitted authority and checkpoint, the writer fence, storage and required source frontiers. Structured spans record the operation, profile and exact revisions without secrets, and alerts compare against the admitted profile. Scope makes no model call on its base path, and that path has other costs: latency, CPU, memory, storage and failure amplification are measured where they are owned, and the whole machine's margin is measured idle and loaded with every store and daemon running.
 
-## Recovery must be proved before this is called built
+## What the recovery tests must show
 
 For an issued bundle or use receipt that depends on exact historical bytes, retain its immutable revision and digest under the owner's retention rules. Resolve it after a mutable view changes and after its storage location moves. Recovery either reads preserved bytes or rebuilds from the exact saved inputs, configuration and tool revision; compare the result with the original digest and distinguish those routes from different bytes or no result. If exact rebuilding is impossible, retain the original while policy permits and the claim depends on it. Otherwise leave the claim unproved. A digest match establishes content identity; custody, rights and permission to use the restored state need separate checks. Scope determines which revisions remain reconstructible under its accepted frontier and deletion rules.
 
@@ -168,6 +168,21 @@ For an exact serialized bundle, preserve the expected digest and byte count, ori
 
 Equal bytes shared by several receipts remain separate records. Preserve each occurrence's identity, original locator, revision, digest, length, custody, retention or hold, access scope and captured metadata, including file kind, mode and timestamp precision when needed. Distinguish restored metadata from an observation retained about it, and do not count equal captures as independent evidence. Check permission through the requested occurrence before opening or revealing a shared body or alias. Reconstruct each authorised occurrence separately and compare its bytes and required metadata. Test equal bytes at two locators with different metadata, changed bytes under a familiar locator, forbidden lookup and loss of the shared body. Removing one route must deny that route while preserving independently required retention. Keep storage separate if holds, erasure or recovery promises cannot be honoured independently; retiring a redundant copy needs its owner's decision after all affected recovery routes pass.
 
-Tests must show that killing the process before or after every import, inbox apply, use receipt and episode close leaves either the old revision or the complete new one; that stale writer generations and duplicate owner events change nothing; that losing the graph, the replay ring or the score projections is recovered from accepted records without inventing evidence; that a replaced source keeps the previous generation until the new one validates atomically; that deletion removes only policy-authorised payload, keeps required identity, lineage and tombstones, invalidates dependent bundles and never resurrects on replay; that an unauthorised principal cannot infer hidden nodes through counts, scores, timing, errors, replay gaps, health data or aggregate changes; that optional degradation is visible and critical failure fails closed; that a crash around snapshot publication and activation leaves exactly one active head with pinned readers finishing and rollback reactivating the prior bytes; that deletion, revocation and freshness invalidation reach every dependent snapshot, embedding, affinity feature and cache while deleting only affinity changes no truth; that strict mode loads no model-made artifact and an unavailable route is never an empty success; that vector output, traversal influence and observable isolation meet the declared level; and that governed deletion leaves decisions marked unreconstructible where their inputs are gone. The complete list is on [Acceptance tests](acceptance-tests.md).
+Tests must show that:
+
+- Killing the process before or after every import, inbox apply, use receipt and episode close leaves either the old revision or the complete new one;
+- Stale writer generations and duplicate owner events change nothing;
+- Losing the graph, the replay ring or the score projections is recovered from accepted records without inventing evidence;
+- A replaced source keeps the previous generation until the new one validates atomically;
+- Deletion removes only policy-authorised payload, keeps required identity, lineage and tombstones, invalidates dependent bundles and never resurrects on replay;
+- An unauthorised principal cannot infer hidden nodes through counts, scores, timing, errors, replay gaps, health data or aggregate changes;
+- Optional degradation is visible and critical failure fails closed;
+- A crash around snapshot publication and activation leaves exactly one active head with pinned readers finishing and rollback reactivating the prior bytes;
+- Deletion, revocation and freshness invalidation reach every dependent snapshot, embedding, affinity feature and cache while deleting only affinity changes no truth;
+- Strict mode loads no model-made artifact and an unavailable route is never an empty success;
+- Vector output, traversal influence and observable isolation meet the declared level;
+- Governed deletion leaves decisions marked unreconstructible where their inputs are gone.
+
+The complete list is on [Acceptance tests](acceptance-tests.md).
 
 Part of [Scope engineering](README.md).

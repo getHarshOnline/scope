@@ -163,7 +163,7 @@ Three synthetic situations show what the model must distinguish:
 - An architecture document with a shortcut elsewhere and a stray copy in an old folder has one `original`, one `shortcut` with its own identifier and target, and one `copy` whose hash may diverge.
 - A README held locally, in a Drive-synced folder and in Git has an `original`, a `sync_mirror` and a `git_snapshot`. The bundle reports which location the authority-backed head selects, the owner's declared mirror relation, the Git snapshot, and the applicable lag and freshness limits.
 
-A finance workbook export requires the owning export contract's completed run and output evidence, exact workbook hash and owner's canonical head before it can be labelled `original`. For Means, one completed run record identifies the exact verified workbook bytes and the accompanying release; no second artifact-release receipt is required. Scope neither creates the export nor promotes a local file without that evidence.
+A finance workbook export requires the owning export contract's completed run and output evidence, exact workbook hash and owner's canonical head before it can be labelled `original`. For Means, one completed run record identifies the exact verified workbook bytes and the accompanying release, so no separate artifact-release receipt is needed. Scope never creates the export, and it labels a local file `original` only on that evidence.
 
 ## Drift is evidence, and repair belongs to the owner
 

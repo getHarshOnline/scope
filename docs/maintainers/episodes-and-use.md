@@ -2,7 +2,7 @@
 
 Scope must distinguish sending a context bundle, reading its exact bytes again, a caller reporting that it used them, a model actually receiving them, the work's outcome and the owner's acceptance. Each event needs its own evidence. A receipt for one event cannot establish the others.
 
-The independent contract covers resolving context, reading the same bundle again and recording use reports under either standalone or integrated permission checks. An execution episode connects one run to its selected context variant and to the owner's outcome records. That path requires a concrete run-identity proposal, approval by the responsible owners and their published successor contract; the issuing-owner question remains open below.
+The independent contract covers resolving context, reading the same bundle again and recording use reports under either standalone or integrated permission checks. An execution episode connects one run to its selected context variant and to the owner's outcome records. That path requires a concrete run-identity proposal, approval by the responsible owners and their published successor contract, as the last section explains.
 
 ## The task's owner says how much context the work needs
 
@@ -14,7 +14,7 @@ A context requirement is signed by the owner of the task, never by Scope; Scope 
 | Context-enhanced | An exact bundle, or an authorised degraded answer | Degradation only with an immutable degradation policy |
 | Context-independent | Independence only | No required source; keeps its authority reference |
 
-Source arrays are sorted by source, duplicate-free, and never unbounded when empty. A resolve request tied to execution must be the same as or narrower than the requirement it references; its own query and budget fields cannot widen the signed policy.
+Source arrays are sorted by source and duplicate-free, and an empty array means no sources, never all of them. A resolve request tied to execution must be the same as or narrower than the requirement it references; its own query and budget fields cannot widen the signed policy.
 
 <a name="scope-context-freshness"></a>
 
@@ -46,11 +46,11 @@ Check current disclosure authority and source invalidation at delivery, includin
 
 The caller submits a use report naming the bundle and its digest, the caller, the use scope, the task, which items it reports consuming or ignoring and why, the artifacts it reports generating, and any staleness it observed. Only the deferred execution-bound branch carries an execution binding, and it requires the complete object. In standalone mode the report is the body bound by the request admission. In the Pale mode it is the body of the caller-signed common request. Scope validates and deduplicates durably before signing the receipt. The report carries no admission or receipt hash. The receipt binds the admission and the SHA-256 of the report's canonical form as submitted.
 
-An accepted receipt records Scope's validation of the admitted caller's report. It echoes the bundle, caller, use scope, task and the reported items and artifacts. The use scope must match the request and admission. An execution-bound receipt, in the deferred branch, also echoes the complete execution binding and verifies scope against the handoff, session grant and requirement. A `duplicate` names the original receipt and echoes its accepted evidence. A `rejected` receipt carries a bounded reason and no accepted evidence. Pale's federation members in the binding are both present or both absent, and reusing a report identifier or admission with a changed body conflicts. Golden vectors cover empty optional evidence, changed scope, reordered items and `null`. The deferred branch also needs exact and partial execution-binding cases. Model visibility takes separate harness evidence. Outcomes and causal claims require their own evidence.
+An accepted receipt records Scope's validation of the admitted caller's report. It echoes the bundle, caller, use scope, task and the reported items and artifacts. The use scope must match the request and admission. An execution-bound receipt, in the deferred branch, also echoes the complete execution binding and verifies scope against the handoff, session grant and requirement. A `duplicate` names the original receipt and echoes its accepted evidence. A `rejected` receipt carries a bounded reason and no accepted evidence. Pale's federation members in the binding are both present or both absent, and reusing a report identifier or admission with a changed body conflicts. Golden vectors cover empty optional evidence, changed scope, reordered items and `null`. The deferred branch also needs exact and partial execution-binding cases. Whether the model saw the bytes takes separate evidence from the harness, and outcomes and causal claims need their own, as the opening of this page says.
 
 ## An executing agent reads the context already bound to its handoff
 
-The executing agent reads the exact bundle bound to its handoff through an authenticated request. It later reports which items it used and receives Scope's receipt. The command forms below are the design of the command line; none of it exists yet, because the kernel is an empty library. [Native development manual](../development.md)
+The executing agent reads the exact bundle bound to its handoff through an authenticated request. It later reports which items it used and receives Scope's receipt. The command forms below are the command line's design; [Development](../development.md) says what the current build holds.
 
 ```text
 scope read --request-ref <authenticated bundle-read request> --format json
@@ -112,11 +112,11 @@ Any scalar used for evaluation is a versioned projection for one declared questi
 
 ## Which owner gives an episode its identity is still open
 
-The issuing owner and successor run-identity contract remain open decisions. The contract must distinguish an organiser's acceptance, such as Weave accepting parent work, from the executor's terminal event. Scope follows the approved identity and signs only its own revisions.
+The decision covers the issuing owner and the successor run-identity contract. The contract must distinguish an organiser's acceptance, such as Weave accepting parent work, from the executor's terminal event. Scope follows the approved identity and signs only its own revisions.
 
 Until that contract is approved and published:
 
-- Independently admitted requests can still resolve context, read the exact signed bundle and receipt reported use without an execution binding.
+- Independently admitted requests can still resolve context, read the exact signed bundle and have their reported use receipted, all without an execution binding.
 - Scope cannot open, bind or close an execution episode. The episode family and execution-bound request and receipt branches stay out of the independent contract checkpoint. Outcome-weighted scoring has no episode input.
 - Evidence from a direct Claude Code or Codex path, or from Gas Town without an organising owner, may still enter a research export by exact owner references, and no episode is ever fabricated for it.
 

@@ -1,16 +1,16 @@
 # Working on Scope
 
-Scope is the ecosystem's cache for context: it gives an agent the smallest useful, fresh context for its task, with sources and omissions explained, so each session can continue earlier work. It sits on Pale, Weave or both and is never the source of truth. Its design has two supported modes: integrated, through Pale, and standalone, without Pale and over Weave. Source owners supply snapshots and retain access to the originals; receiving context grants no permission to act. This repository currently contains design documentation and the dependency-free `scope-kernel` Rust crate, which has no modules yet. The complete design is in the [engineering specifications](docs/maintainers/README.md).
+Scope is a cache for the context a task needs. Its design gives agents a short, fresh account of the work they are picking up, with its sources and omissions explained. The design requires Pale, Weave or both. Without Pale, Scope runs over Weave. The sources stay with their owners, who supply snapshots. Receiving context grants no permission to act. The repository currently holds the design and a dependency-free Rust crate, `scope-kernel`, with no modules yet. The [engineering specifications](docs/maintainers/README.md) explain the design.
 
 Start with the [README](README.md), [developer introduction](docs/index.md) and [development guide](docs/development.md). The [manifest](kernel/Cargo.toml) and [crate root](kernel/src/lib.rs) establish the current build; the manual's architecture describes the design.
 
 ## Keep context selection separate from source access
 
-Scope's design puts the admission of owner-supplied snapshots in modules under `kernel/src/sources/`. Acquisition belongs with the source owner: credentials, provider sessions and commands that read originals stay there. Use synthetic inputs here. Operational data, personal records and database files do not belong in this repository.
+In Scope's design, modules under `kernel/src/sources/` admit the snapshots owners supply. Reading the originals belongs with the source owner: credentials, provider sessions and the commands that read them stay there. Use synthetic inputs here. Operational data, personal records and database files do not belong in this repository.
 
-The retrieval design checks permissions and freshness before ranking, keeps required context within the request's budget, and explains missing material. Strict mode excludes model-derived artifacts. Policy improvement happens separately from serving requests; reported use alone does not establish usefulness. These are the design's requirements.
+The retrieval design checks permissions and freshness before ranking, keeps required context within the request's budget, and explains missing material. Strict mode excludes model-derived artifacts. Policy improvement happens separately from serving requests, and reported use alone never shows that the context helped. These are the design's requirements.
 
-The interfaces, bindings and storage each get a folder with their first operation (see the development guide); `paper/` holds a research-paper outline. Wait for published contracts before implementing a consumer. The current absence of dependencies does not settle the later MONAD budget types or optional Reckon integration.
+The interfaces, bindings and storage each get a folder with their first operation (see the development guide); `paper/` holds a research-paper outline. Wait for published contracts before implementing a consumer. The crate has no dependencies today; MONAD's budget types and the optional Reckon integration come later.
 
 ## Build and check the kernel crate
 
@@ -44,6 +44,6 @@ For documentation-only changes, check the source claims and links.
 
 Before handing back:
 
-- Does the change carry Scope's continuity purpose while distinguishing design from implemented behaviour?
+- Does the change serve Scope's purpose of letting an agent pick up earlier work, and keep what is designed apart from what the code does today?
 - Do source access and permissions remain with their owners, with synthetic inputs used here?
 - What did the checks establish about the changed surface, and what still needs implementation or contract publication?

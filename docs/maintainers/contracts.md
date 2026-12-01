@@ -1,8 +1,8 @@
 # Contracts
 
-Scope's contract set defines the records it exchanges and the operations callers may invoke. Publication produces one immutable manifest, generated from Scope's definitions and pinned by hash by every consumer. Pale needs that published manifest before it can bind Scope; field sketches do not supply a caller contract.
+Scope's contract set defines the records it exchanges and the operations callers may invoke. Publication produces one immutable manifest, generated from Scope's definitions and pinned by hash by every consumer. Pale needs that published manifest before it can bind Scope.
 
-Pale, Reckon and other consumers must use those published contracts rather than reconstructing or completing them from plans, SQL tables or generated code. [Record reference](record-reference.md) keeps the field sketches needed to write the schemas.
+[Record reference](record-reference.md) keeps the field sketches needed to write the schemas. Pale, Reckon and other consumers must build on the published contracts alone, never on a version reconstructed or completed from those sketches, plans, SQL tables or generated code.
 
 ## One manifest, generated, is the only inventory
 
@@ -47,7 +47,7 @@ The bundle's digest covers the complete bundle, including its admission binding,
 
 Every bundle, receipt and episode revision Scope signs carries a signing-authority binding inside its canonical digest. In the integrated mode it names the owner record signing authority active at issuance, the exact Scope deployment, the manifest reference and hash, and the schema identity and hash. In the standalone mode it names Scope's own authority root, checkpoint and revocation lineage without inventing a deployment authority. Scope alone holds and uses its private key; Pale verifies but can never sign a Scope record, and being invoked by Pale never changes the mode. Evidence from a resource owner keeps its original issuer and is never re-signed as Scope's truth.
 
-The field sketches refer to Pale's intended integrated binding as `SigningAuthorityBindingV1`; that name does not identify a published contract today. Pale must publish the exact owner signing-authority contract before Scope can pin its schema and digest. Scope cannot manufacture that dependency from these sketches or substitute its standalone signer for an integrated authority.
+The field sketches call Pale's intended integrated binding `SigningAuthorityBindingV1`; that name identifies no published contract today. Pale must publish the exact owner signing-authority contract before Scope can pin its schema and digest. Scope cannot build that dependency from these sketches, and its standalone signer never stands in for an integrated authority.
 
 The standalone signer for Scope's service outputs is separate from its admission root. Its record binds the exact instance, principal, controller and optional relationship scope, the service-output scope, the manifest and the permitted schema identities and hashes, the public key's identity, epoch and hash, issue and expiry, predecessor, rotation and recovery policy, and an immutable revocation frontier, together with the transition kind, admission-root authorisation, fresh proof that the new key is held, and the prior-key or recovery authorisation the transition needs. Its allowlist holds only Scope's service-output schemas and exact pinned external dependencies such as the Dolt adoption receipt; it cannot issue admission, trust, credential or Pale records. Until this signer and its fixtures are published, standalone outputs are blocked rather than signed by the admission root, and the verifier keeps its own generation-one anchor (manifest, schema, authority record and key pin) that the signer record cannot introduce or replace.
 
@@ -85,6 +85,6 @@ Three structures stay internal and are never caller-issued or published as top-l
 
 **Owner projections** from repositories, Google Workspace, Gas Town and creative work arrive only as owner-issued snapshots through the import contract. Source owners retain the original financial records. Means is the calculation engine beside Pale; each owner's workspace selects permitted sources, grants and Packs and retains the run snapshot, results and run record. Pale Packages supply the reusable methods. Means keeps no store or service of its own for Scope to import. Any projection selected from a retained run still needs its data owner's permission and snapshot contract.
 
-**Weave** reaches Scope only through Pale, for the requests Weave's own work makes; Weave itself never calls Scope. In the other direction Scope reads Weave through Weave's port, with Pale or without it, and without Pale Scope is how an agent reads Weave, as [architecture](architecture.md#scope-sits-on-pale-weave-or-both) explains. What Weave work may ask of Scope through that path remains an open contract question. Weave's own search is not Scope retrieval.
+**Weave** reaches Scope only through Pale, for the requests Weave's own work makes; Weave itself never calls Scope. In the other direction Scope reads Weave through Weave's port, with Pale or without it, and without Pale Scope is how an agent reads Weave, as [architecture](architecture.md#scope-sits-on-pale-weave-or-both) explains. The contract has yet to say what Weave work may ask of Scope through that path. Weave's own search is not Scope retrieval.
 
 Part of [Scope engineering](README.md).

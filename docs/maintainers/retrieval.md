@@ -2,7 +2,7 @@
 
 Scope's retrieval design selects a small, useful and fresh context bundle from the material a request may use. Each request pins one frozen snapshot prepared away from live traffic, checks eligibility before ranking, and records what it considered and why. Retrieval settings may change candidate selection and order, but cannot change source facts or access permission.
 
-Go-live requires the compiler, frozen snapshot and full adaptive rehearsal. The initial active policy uses deterministic rules; the learned machinery is rehearsed offline and stays switched off until a separate approved release and activation. The planner, evidence window, learning permissions and strict mode below form that accepted design. The local comparisons below decide whether a retrieval mechanism earns its place; research supplies candidates, not proof on Scope's workload. [Scoring](scoring.md) defines how eligible items are ranked.
+Go-live requires the compiler, frozen snapshot and full adaptive rehearsal. The initial active policy uses deterministic rules; the learned machinery is rehearsed offline and stays switched off until a separate approved release and activation. The sections below set out the accepted design for the planner, the evidence window, learning permissions and strict mode. The local comparisons below decide whether a retrieval mechanism earns its place; research supplies candidates, not proof on Scope's workload. [Scoring](scoring.md) defines how eligible items are ranked.
 
 ## Retrieval may touch ranking, never truth
 
@@ -48,7 +48,7 @@ authenticated request
   -> later: the bundle read, the use report and receipt, the outcome evidence
 ```
 
-Nothing later can undo an earlier step. Affinity and planner scores stay below deterministic structural relevance, current responsibility and frontier, freshness and explicit pins; they can neither suppress mandatory context nor bring back an item the wall excluded. The exact task identity is the task reference; a derived task feature may exist only when its procedure, version, inputs, uncertainty, rights and expiry are recorded, and a label such as "code review" is never a global task ontology.
+Nothing later can undo an earlier step. Affinity and planner scores stay below deterministic structural relevance, current responsibility and frontier, freshness and explicit pins; they can neither suppress mandatory context nor bring back an item the eligibility wall excluded. A task is identified exactly by its task reference. A derived task feature may exist only when its procedure, version, inputs, uncertainty, rights and expiry are recorded, and a label such as "code review" never becomes a classification of tasks shared across the system.
 
 ## Four routes search inside the eligible set
 
@@ -67,7 +67,7 @@ The first deployed planner finishes exact and pinned lookups and required-contex
 
 An approved learned policy is compiled into the snapshot. It makes its permitted choices locally and repeatably; Scope does not call the memory host on every request to choose search methods.
 
-Missing routes, timeouts and truncated candidate sets remain explicit. If more context would exceed policy or budget, the planner returns the permitted no-context, degraded or fail-closed answer. Reciprocal rank fusion is a comparison baseline, not a selected algorithm; its constants are benchmark work. A-MAC-lite scores eligible items and fills the response budget, without owning route planning, fusion or the snapshot.
+Missing routes, timeouts and truncated candidate sets remain explicit. If more context would exceed policy or budget, the planner returns the permitted no-context, degraded or fail-closed answer. Reciprocal rank fusion serves only as a comparison baseline, and benchmark work sets its constants. A-MAC-lite scores eligible items and fills the response budget, without owning route planning, fusion or the snapshot.
 
 ## A compiler freezes one snapshot, off the live path
 
@@ -107,7 +107,7 @@ Before using a snapshot, the request compares the semantic head, permission slic
 
 The snapshot pin fixes the request's inputs while it runs. Before issuing the bundle, Scope orders issuance against its effective permission, revocation and tombstone frontier. If an invalidation wins, withhold the affected result and use the request's declared refusal or separately admitted degradation path. A routine snapshot swap can let pinned readers drain under still-valid authority. Restoring a backup or rolling back the active snapshot cannot restore disclosure permission. A later [exact bundle read](episodes-and-use.md#a-bundle-is-read-back-as-the-exact-bytes-that-were-bound) has its own check. Only the source owner can widen an item's visibility through a new revision; narrowing takes effect immediately. Visibility limits what may enter a bundle and never grants permission to share it elsewhere.
 
-## Four record meanings are accepted
+## Retrieval keeps four records
 
 **A retrieval-policy release** binds the owner's ruling and release identity, the base release and rollback anchor, the atomic component set (eligibility version, deterministic planner and gate, route profiles, affinity profile, fusion, diversity and budget profile, model-use ceiling) with each component's reference, hash, version and compatibility range, the training, evaluation and evidence references and limitations, the controller, purpose and profile it applies to, and its issuer, digest and signature. Components may carry separate versions, but activation selects exactly one compatible manifest; swapping one component alone is not an activation.
 
@@ -115,7 +115,7 @@ The snapshot pin fixes the request's inputs while it runs. Before issuing the bu
 
 **An activation receipt** records that one released, compatible snapshot became ready, active, degraded, draining, rolled back, retired or rejected under an exact activation fence, with predecessor and successor, reason, health and compatibility evidence and drain state. It never activates Pale.
 
-**Decision evidence** is kept for every request: the request, caller, task reference, purpose and criticality profile; any task feature with its inputs and uncertainty; the semantic head, policy, snapshot and permission, revocation and freshness coordinates; the eligibility and required-context outcomes; the routes considered, invoked, skipped, unavailable or failed with reasons and budgets; the complete eligible candidate set; each route's candidates, scores and features; the fused order, required pins, selected and omitted candidates with reasons; degradation, isolation and model-origin markers; the bundle's reference, hash and creation state; and, joined later, the read, the use receipt and the outcome references. Bundle creation, delivery, reading, consumption, outcome, acceptance and settlement are distinct facts, and this record is Scope's evidence, not a causal edge. The bundle carries only the decision evidence's reference and hash.
+**Decision evidence** is kept for every request: the request, caller, task reference, purpose and criticality profile; any task feature with its inputs and uncertainty; the semantic head, policy, snapshot and permission, revocation and freshness coordinates; the eligibility and required-context outcomes; the routes considered, invoked, skipped, unavailable or failed with reasons and budgets; the complete eligible candidate set; each route's candidates, scores and features; the fused order, required pins, selected and omitted candidates with reasons; degradation, isolation and model-origin markers; the bundle's reference, hash and creation state; and, joined later, the read, the use receipt and the outcome references. Bundle creation, delivery, reading, consumption, outcome, acceptance and settlement are distinct facts. This record is Scope's own account of the decision, and it is not a causal edge. The bundle carries only the decision evidence's reference and hash.
 
 ## Decision evidence is kept, then lawfully forgotten
 
@@ -127,7 +127,7 @@ Use a disposable target with old snapshots and derived copies. Test stale reader
 
 ## Affinity is disposable, and learned control stays inside the wall
 
-Affinity records which context tended to help together. It is versioned, linked to its evidence and disposable. Sharing requires an explicit permission edge: a lesson stays inside its role, project or relationship unless the compiled permission graph explicitly connects the scopes for that use. A shared data owner alone does not permit reuse. Evidence may include co-use, task features, recency, source class, bundle position and separately admitted outcomes; observations, associations, predictions and causal evidence keep their labels. A learned policy may propose which optional routes to run, their effort and candidate budgets, affinity weights, the rank-merging rule and how to divide the response budget. Eligibility, source facts, required context, freshness, revocation, the evaluator and release permission remain outside its control. The relation is named across the ecosystem because the compiler and its callers need to distinguish it from source relationships, permission and Pale's genealogy, its append-only history of what work relied on, what changed and what followed; Scope owns its detailed meaning and lifecycle.
+Affinity records which context tended to help together. It is versioned, linked to its evidence and disposable. Sharing requires an explicit permission edge: a lesson stays inside its role, project or relationship unless the compiled permission graph explicitly connects the scopes for that use. A shared data owner alone does not permit reuse. Evidence may include co-use, task features, recency, source class, bundle position and separately admitted outcomes; observations, associations, predictions and causal evidence keep their labels. A learned policy may propose which optional routes to run, their effort and candidate budgets, affinity weights, the rank-merging rule and how to divide the response budget. Eligibility, source facts, required context, freshness, revocation, the evaluator and release permission remain outside its control. The relation is named across the ecosystem because the compiler and its callers need to distinguish it from source relationships, permission and Pale's genealogy; Scope owns its detailed meaning and lifecycle.
 
 ## Strict mode needs no model; full mode may use Counsel
 

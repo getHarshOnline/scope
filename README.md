@@ -1,12 +1,14 @@
 # Scope
 
-Scope is the ecosystem's cache for context, the part of RawThoughts' one system that brings the context a task needs. It sits on Pale, Weave or both, because what an agent read has usually changed by the time it acts and a task needs the smallest fresh account of what matters. It gives agent sessions the context to continue earlier work, connecting the immediate task to its project's longer purpose and decisions. Like any cache it is optional and never the source of truth. Its design has two supported modes: integrated, through Pale, and standalone, without Pale and over Weave. With Pale it reranks as genealogy updates arrive and writes a pointer to the context it gave each agent into Pale's genealogy, and it never writes Weave's state. Each source owner supplies a secret-free snapshot and keeps access to the original. Scope selects a bundle of fresh context the caller may see, kept within the request's size limit, with its sources, age and omissions. The caller retains its own authority to act. This repository holds Scope's Rust code and developer documentation.
+Scope is a cache for the context a task needs. An agent can resume work with its project’s purpose, decisions and latest relevant records without reading everything again. Each source owner supplies a snapshot without secrets and keeps access to the original. Scope’s design selects what the caller may see within the request’s size limit, showing where the information came from, how old it is and what was left out. The caller still needs its own permission to act.
+
+Scope is optional. If you use it, it requires Pale, Weave or both. Without Pale, it runs over Weave. With Pale it reranks results as Pale’s genealogy changes (the history of what work relied on, what changed and what followed) and records a pointer there to the context it gave the agent. Weave’s records stay read-only to Scope. This repository holds the Rust code and developer documentation.
 
 ## What is here
 
 The [development guide](docs/development.md) says where each kind of change belongs: the Rust kernel, source adapters, service, command line, contracts and bindings. It also distinguishes the research paper in `paper/` from the service design.
 
-The build produces the `scope-kernel` library only, and today that kernel holds only a crate comment; snapshot admission, eligibility and the retrieval routes are what it has yet to hold. The context service, resolver, command line and integration contracts are designed in the specification, and the test command runs no tests yet.
+The build produces `scope-kernel`, a library that so far holds only its crate comment; the test command compiles the targets and runs no tests yet. The specification describes the rest: how to accept snapshots, decide what is eligible and retrieve it, and the service, resolver, command line and integration contracts.
 
 ## Building
 
@@ -16,7 +18,7 @@ The build produces the `scope-kernel` library only, and today that kernel holds 
 
 The [product guide](https://rawthoughts.in/scope/context-for-a-task/) follows context through a task. The [developer introduction](docs/index.md) leads into the [architecture](docs/concepts.md) and [development guide](docs/development.md).
 
-The [full engineering specification](docs/maintainers/README.md) is part of Scope's developer documentation. It explains the contracts, data model, retrieval, recovery and acceptance cases in detail for implementation and review.
+The [full engineering specification](docs/maintainers/README.md) explains the contracts, data model, retrieval, recovery and acceptance cases in detail for implementation and review.
 
 ## Data and secrets
 

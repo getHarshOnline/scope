@@ -32,7 +32,7 @@ Cargo currently reports zero unit tests and zero doc tests. This command checks 
 
 ## Where a change belongs {#how-the-repository-is-laid-out}
 
-Start in `kernel/` for library work. It holds the crate alone today. Admission of each source owner's snapshot arrives as one module per owner, as [Source imports](maintainers/source-imports.md) lists the owners, each with its first admission check and test. Keep repository, mailbox and database access with the source owners.
+Start in `kernel/` for library work. It holds the crate alone today. Each source owner gets one module that admits its snapshots, added with its first admission check and test; [Source imports](maintainers/source-imports.md) lists the owners. Keep repository, mailbox and database access with the source owners.
 
 A folder is created with its first operation and test, and each lives in the place below.
 

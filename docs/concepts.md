@@ -37,7 +37,7 @@ For the order update, keep approval revision 3, what report revision 7 says and 
 
 Extra quotations can bury the current approval. Put required and explicitly pinned items first, within the caller's permissions. If the response limit is too small to keep them, say what requirement could not be met. Return a partial result only when the request permits it. A task that needs no context can say so.
 
-Each search method proposes candidates, and fusion combines their rankings. The separate A-MAC-lite item scorer uses content type, how recently someone accessed an item, novelty and verified reports of use. A high score cannot establish whether a supplier's report is true. Keeping these mechanisms separate from source records lets developers compare retrieval changes without rewriting those records.
+Each search method proposes candidates, and fusion combines their rankings. A separate item scorer, A-MAC-lite (described on [Scoring](maintainers/scoring.md)), uses content type, how recently someone accessed an item, novelty and verified reports of use. A high score cannot establish whether a supplier's report is true. Keeping these mechanisms separate from source records lets developers compare retrieval changes without rewriting those records.
 
 ## Eligibility comes before ranking
 
@@ -85,7 +85,7 @@ A memory host with separate processing permission would supply embeddings, candi
 
 Both modes check what the task may use before they search. In the integrated design, Pale carries the request and connects to Counsel's Memory and Embedding Host. Permission to use that host does not extend to Counsel's separate judgment service.
 
-Standalone Scope uses its own grants and revocations. In full mode, it links Pale's Counsel port library and calls the memory host selected in its own configuration, without a Pale daemon. The host separately checks permission to process the supplied material; a Scope retrieval grant does not grant that permission. This connection is part of the planned design. The kernel crate has no memory-host connection.
+Standalone Scope uses its own grants and revocations. In full mode, its design links Pale's Counsel port library and calls the memory host selected in its own configuration, without a Pale daemon. The host separately checks permission to process the supplied material; a Scope retrieval grant does not grant that permission.
 
 When the memory host is unavailable, fall back to strict mode only if the request's policy permits it. Identify that change in the result. A request requiring full mode must fail, not return an empty success or reuse cached model material as “strict” context. The [product mode guide](https://rawthoughts.in/scope/strict-and-model-assisted-context/) explains how the distinction affects a task.
 
@@ -105,6 +105,6 @@ Use the comparison to propose a change. A person reviews it before release, and 
 
 Scope supplies context and keeps its own records of who could use it and who reported using it. Source access, credentials, scheduling and external actions stay with their owners. A signature tells the caller who issued the bundle. Check the source for truth and obtain separate permission to act.
 
-Correction or withdrawal must reach dependent snapshots, bundles, embeddings, summaries, learned links and caches. Deletion removes source-derived material and keeps only the history and receipts policy permits. An old decision may then become impossible to reconstruct. Restoring a backup cannot revive revoked access or deleted context.
+Correction or withdrawal must reach dependent snapshots, bundles, embeddings, summaries, learned links and caches. Deletion removes source-derived material and keeps only the history and receipts that policy permits. An old decision may then become impossible to reconstruct. Restoring a backup cannot revive revoked access or deleted context.
 
 The [product correction guide](https://rawthoughts.in/scope/keep-context-current/#a-correction-is-not-permission-to-keep-another-copy) explains the source owner's part in that consequence.

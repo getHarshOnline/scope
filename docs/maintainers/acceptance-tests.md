@@ -1,6 +1,6 @@
 # Acceptance tests
 
-No Scope interface becomes callable until its owner and lifecycle are ratified, its schemas validate against their hashes, and its acceptance tests pass. The [first independent checkpoint](contracts.md) includes refusal of execution fields. The execution-bound tests below apply after the successor contract is published. Standalone strict mode has its own proof without Pale or Counsel. The [go-live certificate](improvement-and-go-live.md#go-live-is-a-full-rehearsal-through-rollback-done-offline) also requires integrated full mode, the [retrieval falsifiers](retrieval.md) and the adaptive rehearsal on the exact build. The [Dolt cases below](#dolt-import-isolation-and-recovery-cases) distinguish the recorded boundary probes from the required Scope tests. The full suite has yet to run on a selected release.
+No Scope interface becomes callable until its owner and lifecycle are ratified, its schemas validate against their hashes, and its acceptance tests pass. The full suite has yet to run on a selected release. The [first independent checkpoint](contracts.md) includes refusal of execution fields, and the execution-bound tests below apply after the successor contract is published. Standalone strict mode has its own proof without Pale or Counsel. The [go-live certificate](improvement-and-go-live.md#go-live-is-a-full-rehearsal-through-rollback-done-offline) also requires integrated full mode, the [retrieval falsifiers](retrieval.md) and the adaptive rehearsal on the exact build. The [Dolt cases below](#dolt-import-isolation-and-recovery-cases) distinguish the recorded boundary probes from the required Scope tests.
 
 ## The core negative paths
 
@@ -24,7 +24,7 @@ No Scope interface becomes callable until its owner and lifecycle are ratified, 
 18. Strict mode needing an embedding, model summary, learned link or live provider, a memory-host loss silently weakening policy, or an unavailable route reported as a success fails the mode and degradation proof.
 19. A vector candidate relying only on filtering afterwards, lacking an exact-scan comparison, or leaking excluded populations through results, traversal, timing, cardinality, cache or error shape beyond the profile is disabled and certification is rejected.
 20. A decision record that lacks the complete eligible, action and policy evidence while claiming replay, or a lawful deletion that leaves payload in an embedding, affinity or cache or calls a hash reconstructible content, is rejected.
-21. An evaluation, Reckon custody, owner release, genealogy occurrence or Pale activation that activates Scope's retrieval policy by itself, or a Scope activation that changes Pale's state, is rejected as a collapsed lifecycle.
+21. An evaluation, Reckon custody, owner release, genealogy occurrence or Pale activation that activates Scope's retrieval policy by itself, or a Scope activation that changes Pale's state, is rejected: each of these is its own step, and none may carry out another.
 22. A repository alias, remote URL or checkout path presented as identity, a Git location bound to the wrong repository projection, or a checkout or worktree path stored outside `resource_locations` is rejected before the V005 generation can replace the active one.
 
 ## The cross-cutting proofs

@@ -1,6 +1,6 @@
 # Resolving context and recording its use
 
-The task's owner signs a context requirement; an admitted caller sends a resolve request; Scope answers with a signed bundle; the bound bytes are read back with a read request; the caller reports what it used and Scope receipts the report. The rules are on [Episodes and use](../episodes-and-use.md) and [Contracts](../contracts.md).
+The task's owner signs a context requirement; an admitted caller sends a resolve request; Scope answers with a signed bundle; the bound bytes are read back with a read request; the caller reports what it used and Scope signs a receipt for the report. The rules are on [Episodes and use](../episodes-and-use.md) and [Contracts](../contracts.md).
 
 The execution-binding fields below illustrate the deferred execution branch. Here `episode_identity` is a placeholder for the whole issuing contract, with no selected wire shape. The independent schemas omit execution bindings and reject requests that supply them. [Publication boundary](../contracts.md)
 

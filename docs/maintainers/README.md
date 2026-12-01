@@ -1,6 +1,6 @@
 # Scope engineering
 
-Scope's architecture separates acquiring source material, selecting context and recording its use. Source owners supply secret-free snapshots; Scope keeps the accepted projections in its own Dolt store and answers permitted requests with bounded bundles it signs itself. Scope's design uses a Rust daemon. The [developer introduction](../index.md) explains how this context lets a new session continue the work with its history and purpose intact.
+Scope’s design separates accepting snapshots from their owners, choosing context and recording its use. Source owners supply snapshots without secrets. Scope keeps the data it accepts in its own Dolt store. When a caller has permission, Scope chooses context that fits the request’s limit and signs the resulting bundle. The service is designed as a Rust daemon. The [developer introduction](../index.md) explains how the bundle lets a new session continue earlier work.
 
 ## What exists in code today
 
@@ -30,11 +30,11 @@ flowchart TB
   BUN --> USE[caller's use report and Scope's receipt]
 ```
 
-An owner's helper reads its source with its own credentials and hands over a secret-free snapshot. Scope admits it and swaps the namespace to one new generation. Away from live traffic the compiler freezes the accepted state, released policy and permission slice into one snapshot. An admitted request pins that snapshot, passes eligibility and runs the permitted routes. Scope fuses and trims the results to budget, records its decision and signs the bundle.
+An owner's helper reads its source with its own credentials and hands over a secret-free snapshot. Scope admits it and swaps the namespace to one new generation. Away from live traffic, the compiler freezes the accepted state, the released policy and the permission slice (the permissions Scope may use) into one snapshot. An admitted request pins that snapshot, passes eligibility and runs the permitted routes. Scope fuses and trims the results to budget, records its decision and signs the bundle.
 
-Means performs calculations from owner-held facts; the owner's workspace selects permitted inputs and retains the run records. An owner-selected reference or projection from those runs enters through that owner's snapshot contract, as [Contracts](contracts.md#who-may-consume-scope) explains. Means keeps no store of its own for Scope to import.
+Means, the calculation engine beside Pale, keeps no store of its own for Scope to import: it performs calculations from owner-held facts, and the owner's workspace selects permitted inputs and retains the run records. An owner-selected reference or projection from those runs enters through that owner's snapshot contract, as [Contracts](contracts.md#who-may-consume-scope) explains.
 
-Resolving, reading and reporting use each have independent contracts. An [execution-bound handoff](episodes-and-use.md#an-episode-is-opened-before-resolve-and-bound-once-to-its-handoff) opens its episode before resolve and requires a separate binding to the execution owner's evidence. That path waits on the episode issuer. [Offline improvement](improvement-and-go-live.md) uses evidence admitted for the experiment and follows its own ruling and release gates.
+Resolving, reading and reporting use each have independent contracts. An [execution-bound handoff](episodes-and-use.md#an-episode-is-opened-before-resolve-and-bound-once-to-its-handoff) opens its episode before resolve and requires a separate binding to the execution owner's evidence. That path waits for the decision on [which owner gives an episode its identity](episodes-and-use.md#which-owner-gives-an-episode-its-identity-is-still-open). [Offline improvement](improvement-and-go-live.md) uses evidence admitted for the experiment and follows its own ruling and release gates.
 
 ## Which page answers which question
 

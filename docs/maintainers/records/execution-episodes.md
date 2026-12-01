@@ -1,6 +1,6 @@
 # Execution episodes
 
-These open, handoff-bind and expiry sketches preserve the transition and receipt design. The successor identity and its issuing contract remain open. The entire family stays out of the independent manifest. [Episodes and use](../episodes-and-use.md)
+These sketches hold the deferred episode records: the requests and receipts that open an episode and bind its handoff, the expiry request and the episode revision. They keep the design of each transition and its receipt. The owner that issues an episode's identity and the successor run-identity contract are both still to be decided, and the first independent checkpoint leaves the whole family out. [Episodes and use](../episodes-and-use.md)
 
 ```text
 EpisodeOpenRequestV1

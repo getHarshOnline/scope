@@ -315,12 +315,6 @@ interface DaemonHealth {
 
 **Consumer activity.** When an admitted consumer resolves or reports use: the consumer, role, Pale's execution evidence as opaque reference and hash pairs (never enumerated or parsed into paths), the execution identity or none, an activity class (recent resolve, recent use, recent error, outside the window) with the window, last resolve and use, last project, and counts. It never claims that a person, harness, agent, worker or session is active, idle, leased, healthy or finished; those are the owners' facts.
 
-To investigate a consumer run, identify one case from the execution owner's native evidence: the request, route, objective, permissions, input and configuration revisions, context, tools, budgets, events, results, saved state and external effects. Mark observations, reconstructions, inferences and unavailable evidence separately. Scope carries references and digests within the viewer's existing scope; a telemetry observation cannot establish the executor's state.
-
-Trace the case from request interpretation through context selection, tool input, execution, result interpretation, rendering and continuity. Find the earliest unsupported transition and the last checked state, distinguishing missing input, denial, timeout, malformed data, provider failure, stale evidence, policy rejection, partial effects and unknown outcomes. Compare a small set of causes with fixed-input replay or one changed variable; an unrepeatable case establishes a risk, not its cause. If one missing observation would distinguish the causes, name its owner and what each result would establish. Leave the transition unresolved when its evidence cannot be read.
-
-Before retrying an uncertain effect, inspect the provider's record for the original attempt; a missing local receipt does not establish failure. Limit retry to a permitted idempotent path with a known temporary fault. Correct input, use an equivalent permitted provider, reconcile partial state or seek the responsible owner's decision as the evidence requires. Report the trace, first divergence, supported cause and uncertainty, containment, correction, affected-case recovery and the check that could disprove the fix. Stop when identities or evidence are missing, inputs keep changing, replay could repeat harm or recovery exceeds permission.
-
 ```typescript
 interface ConsumerActivityEvent extends ScopeDiagnosticEventV1 {
   type: "consumer_activity";
@@ -352,6 +346,14 @@ interface EvidencePointer {
   record_sha256: string;
 }
 ```
+
+## Investigating a consumer run
+
+To investigate a consumer run, identify one case from the execution owner's native evidence: the request, route, objective, permissions, input and configuration revisions, context, tools, budgets, events, results, saved state and external effects. Mark observations, reconstructions, inferences and unavailable evidence separately. Scope carries references and digests within the viewer's existing scope; a telemetry observation cannot establish the executor's state.
+
+Trace the case from request interpretation through context selection, tool input, execution, result interpretation, rendering and continuity. Find the earliest unsupported transition and the last checked state, distinguishing missing input, denial, timeout, malformed data, provider failure, stale evidence, policy rejection, partial effects and unknown outcomes. Compare a small set of causes with fixed-input replay or one changed variable; an unrepeatable case establishes a risk, not its cause. If one missing observation would distinguish the causes, name its owner and what each result would establish. Leave the transition unresolved when its evidence cannot be read.
+
+Before retrying an uncertain effect, inspect the provider's record for the original attempt; a missing local receipt does not establish failure. Limit retry to a permitted idempotent path with a known temporary fault. Correct input, use an equivalent permitted provider, reconcile partial state or seek the responsible owner's decision as the evidence requires. Report the trace, where it first diverged, the cause the evidence supports and how sure that is, the containment, the correction, the recovery of affected cases and the check that could disprove the fix. Stop when identities or evidence are missing, inputs keep changing, replay could repeat harm or recovery exceeds permission.
 
 ## Authentication comes before any data
 
@@ -393,9 +395,11 @@ type ClientControlFrame =
 
 A bounded in-memory replay ring, sized from the deployment's measured event rate, reconnect window, memory ceiling and snapshot cost, backs resume. On reconnect in the same epoch with a cursor still in the ring, the server replays the missed claims-filtered deltas; a different epoch or an evicted cursor gets a fresh scoped snapshot. There is no durable event log: the snapshot is the whole recovery path. When a viewer's send buffer fills or it lags the broadcast, the server closes with 4408 and the last delivered sequence, and the viewer resumes from the ring or a snapshot; frames are never dropped on a live connection, because that would silently break ordering.
 
+## Checking a viewer before acceptance
+
 Before acceptance, identify the stream producer, viewer, embedded-panel host, exact schema and snapshot, scope and permitted purpose. Providing a display slot gives a host neither credentials nor authority over the data. Any action available from the view needs a separately admitted route and inspection of its actual result.
 
-Compare overview, counts, legends, details and accessible status against the same assertion identity and source revision. Preserve relationship endpoints, direction, kind and evidence; a node score, observed pair and inferred relation are different facts. Matching labels or one shared endpoint do not establish a pair, and repeated delivery adds no evidence. Distinguish verified empty, missing, unmeasured, stale, disconnected and denied states. A gap must not appear empty or successful, and an unsupported action stays unavailable. A failed embedded panel must leave separately owned host views working.
+Check that the overview, counts, legends, details and accessible status all show the same assertion identity and source revision. Preserve relationship endpoints, direction, kind and evidence; a node score, observed pair and inferred relation are different facts. Matching labels or one shared endpoint do not establish a pair, and repeated delivery adds no evidence. Distinguish verified empty, missing, unmeasured, stale, disconnected and denied states. A gap must not appear empty or successful, and an unsupported action stays unavailable. A failed embedded panel must leave separately owned host views working.
 
 Exercise two viewer scopes, a shared identifier, a hidden assertion and a mismatched pair observation. Test duplicate and reordered frames, gaps, expired cursors, restart, ring eviction, lag disconnect and scope changes with the configured limits. Recheck admission on resume and after mid-stream revocation; when exact replay is impossible, require an explicit reset or newly permitted snapshot. Prove isolation across controller and relationship scopes, including scores, timing, sequence gaps and health. Neither a late update nor replay or a fresh snapshot may resurrect a deletion, tombstone or revoked access.
 

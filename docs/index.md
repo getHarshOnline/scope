@@ -1,10 +1,10 @@
 # Scope
 
-Scope is the ecosystem's cache for context: it sits on Pale, Weave or both, because what an agent read has usually changed by the time it acts. It gives each agent session the context to continue earlier work without asking the person to reconstruct its history. It connects the immediate task to the project's longer purpose, selecting the relevant facts, decisions and reasons without handing the agent every record.
+Scope is a cache for the context a task needs. It is designed to help an agent pick up earlier work with the latest relevant facts, decisions and reasons, without asking someone to reconstruct the history or handing the agent every record.
 
-Like any cache it is optional and never the source of truth. With Pale it reranks as genealogy updates arrive and writes a pointer to the context it gave each agent into Pale's genealogy, and it never writes Weave's state; without Pale it runs standalone, over Weave, and is how an agent reads Weave. Today the kernel is an empty library: the design below is the work in front of it.
+Scope is optional. Its design requires Pale, Weave or both. Without Pale it runs over Weave. When connected to Pale it ranks again as Pale’s genealogy changes (the history of what work relied on, what changed and what followed), and it records a pointer there to the context it gave the agent. Scope reads Weave’s records without writing to them. The current kernel is an empty library. The chapters below describe what to build.
 
-Source owners supply copies and retain access to the originals. Scope's answer names the records it used, their revisions and the gaps that matter to the task.
+Source owners supply snapshots and keep access to the originals. Scope’s answer identifies the records it used, their revisions and the gaps that matter to the task.
 
 ## Choose your starting point
 
@@ -40,6 +40,6 @@ The separation lets developers rebuild the search index without rewriting source
 
 The architecture keeps [context offered, context reported used and evidence that it helped](./concepts.md#nothing-improves-itself) separate when comparing retrieval policies.
 
-On the integrated path, Pale checks the request and passes along Scope's signed bundle byte for byte. Standalone Scope, without Pale and over Weave, uses its own signed caller grants. Strict retrieval must work without model-generated summaries, embeddings or links. In standalone full mode, Scope's design links Pale's Counsel port library and calls its configured memory host without a Pale daemon; on the integrated path Pale invokes the host. Either way, the host checks processing permission separately. The [architecture chapter](./concepts.md) explains these connections and what can make a request fail.
+On the integrated path, Pale checks the request and passes along Scope's signed bundle byte for byte. Standalone Scope, without Pale and over Weave, uses its own signed caller grants. Strict retrieval must work without model-generated summaries, embeddings or links. Full mode gets those from a memory host: on the integrated path Pale invokes the host, and in standalone full mode Scope's design links Pale's Counsel port library and calls its configured memory host without a Pale daemon. Either way, the host checks processing permission separately. The [architecture chapter](./concepts.md) explains these connections and what can make a request fail.
 
 To contribute now, [build the library](./development.md#building-the-library) and follow the architecture for the part you plan to change. Client integrations need the published caller API and import formats; wait for those contracts before writing a consumer.
