@@ -2,7 +2,7 @@
 
 \title{Scope: Learning Which Context Helps, From Rule-Based Scoring to Learned Memory}
 \author{Harsh Joshi}
-\date{\today}
+\date{}
 
 \input{shared/monad/definitions}
 \input{shared/reckon/definitions}
@@ -12,9 +12,7 @@
 \maketitle
 
 \begin{abstract}
-Scope selects the smallest useful context for an agent session. This paper outlines
-how its hand-tuned A-MAC-lite scoring could move toward learned and differentiable
-memory operations, from rule-based retention to learned credit assignment.
+An agent asks for the evidence behind a decision. A short answer can be correct and still omit the reason to check it again. Scope asks how a hand-tuned retention score such as A-MAC-lite compares with learned credit assignment and differentiable memory when both have the same access and budget.
 \end{abstract}
 
 \input{sections/01_introduction}

@@ -1,5 +1,5 @@
+# From MONAD's paper/Makefile (https://github.com/getHarshOnline/MONAD).
 # LaTeX build system for the paper. Selects the repository's own master.
-# Copied from MONAD's paper/Makefile (https://github.com/getHarshOnline/MONAD), which keeps the canonical copy.
 
 REPOSITORY_NAME := $(notdir $(abspath ..))
 ROOT_TEX := $(wildcard *.tex)

@@ -1,8 +1,5 @@
-% Copied from MONAD's paper/shared/monad/definitions.tex
-% (https://github.com/getHarshOnline/MONAD) so this paper builds from its own clone.
-% Update it from there; the source file is the one home of these definitions.
-% Canonical mathematical definitions.
-% Sibling papers import this file via symlink: \input{shared/monad/definitions}
+% From MONAD's paper/shared/monad/definitions.tex (https://github.com/getHarshOnline/MONAD).
+% Mathematical notation shared by the sections of this paper.
 
 % === State Space ===
 \newcommand{\StateSpace}{\mathcal{X}^{(N)}}
@@ -10,8 +7,7 @@
 \newcommand{\Measure}{\mu}
 
 % === Observer Interface ===
-% Deterministic coarse-graining map in FORC 0.1. A Markov-kernel
-% coarse-graining is a successor-profile generalization.
+% FORC 0.2 uses a deterministic map and a separate noisy record channel.
 \newcommand{\CoarseGrain}{\pi_s}
 \newcommand{\RecordChannel}{\mathcal{C}_R}
 \newcommand{\AllowedOpsAt}[1]{\mathrm{Op}_{#1}}
@@ -26,19 +22,14 @@
 \newcommand{\MutualInfluenceAt}[1]{\leftrightsquigarrow_{#1}}
 \newcommand{\MutualInfluence}{\MutualInfluenceAt{R}}
 \newcommand{\Intervention}{\mathrm{do}}
-\newcommand{\ReliableRecord}{\mathcal{S}}
 \newcommand{\Distinguishability}{D}
 
 % === Information Theory ===
 \newcommand{\ChannelCapacityNats}{C}
 \newcommand{\ChernoffInfo}{\xi}
 
-% === Emergence ===
-\newcommand{\Hierarchy}{\mathcal{H}}
-\newcommand{\Objectivity}{\mathcal{O}}
-
 % === Programme: endogenous distinguishability ===
-% \Distinguishability above is the FORC 0.1 divergence object; the
+% \Distinguishability above is the FORC 0.2 divergence object; the
 % programme notion below is probe-separability. Two senses, two macros.
 \newcommand{\Ctx}{\mathsf{C}}
 \newcommand{\Carrier}[1]{X_{#1}}
@@ -49,8 +40,8 @@
 \newcommand{\contEq}[1]{\approx_{#1}}
 \newcommand{\ExtDefect}{\Delta}
 \newcommand{\Relevance}{\mathfrak{R}}
-% Sans-serif A. The calligraphic A names the axiom set in the
-% subsection titled Primitive versus derived structure.
+% Transformation accounts use a sans-serif A. Each local action, law or path
+% family has its own calligraphic A.
 \newcommand{\Acct}{\mathsf{A}}
 \newcommand{\TransportOp}{\mathcal{T}}
 % Boxed principle; the width stays inside the column.

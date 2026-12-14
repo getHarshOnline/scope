@@ -45,7 +45,7 @@ A folder is created with its first operation and test, and each lives in the pla
 | `dashboard/` | Contract tests for the diagnostic client, which a separately owned viewer renders; the stream's design is on Diagnostics. |
 | `plugins/` | Client plugins, such as the admitted browser plugin the daemon's loopback bridge serves. |
 
-The paper in `paper/` is separate from the service design.
+The research outline in `paper/MEMORY.tex` asks how to compare scoring policies. Its local copies of MONAD and Reckon notation introduce no Rust dependencies. With Make, Bash, TeX and `pdftotext`, run `(cd paper && make all && ./validate.sh)` to check the PDF.
 
 Publish schemas, a generated manifest, canonicalisation examples and contract tests in the planned `contracts/` directory. Clients will pin that manifest by hash. Wait for it before writing an integration.
 
